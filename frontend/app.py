@@ -2287,6 +2287,10 @@ custom_html = """
     <style>
         .gradio-container {
             background: #0b0f19;
+            padding-bottom: 0px !important
+        }
+        footer {
+            display: none !important;
         }
     </style>
 </head>
@@ -2692,7 +2696,7 @@ def create_app():
                 trells_output = gr.Video(value=None, label="Video", show_label=False, visible=False)
                 
                 with gr.Row(visible=True) as row_3d_input:
-                    trellis_input = gr.Image(label="Upload Image", type="filepath")
+                    trellis_input = gr.Image(label="Upload Image", height=300, type="filepath")
                     trellis_input_path = gr.Textbox(visible=False)    
                     
                 with gr.Row(visible=True) as row_3d_generate:
@@ -3015,7 +3019,7 @@ def create_app():
                                             outputs=[container_state]
                                         )
 
-                with gr.Accordion(("vLLM Container"), open=False, visible=True) as acc_vllm:
+                with gr.Accordion(("Pipeline Container"), open=False, visible=True) as acc_vllm:
                     with gr.Tabs() as tabs3:
                         for container in docker_container_list_vllm_running:
                             # Create unique ID for each tab
@@ -3139,7 +3143,7 @@ def create_app():
         
         
        
-        load_btn = gr.Button("Load into vLLM (port: 1370)", visible=True)
+        load_btn = gr.Button("Load into vLLM (port: 1370)", visible=False)
 
 
         
