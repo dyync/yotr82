@@ -44,8 +44,8 @@ VLLM_URL = f'http://container_vllm_xoo:{os.getenv("VLLM_PORT")}/status'
 BACKEND_URL = f'http://container_backend:{os.getenv("BACKEND_PORT")}/docker'
 IMAGE_URL = f'http://container_video:{os.getenv("VIDEO_PORT")}/generateimage'
 VIDEO_URL = f'http://container_video:{os.getenv("VIDEO_PORT")}/generatevideo'
+VIP_URL = f'http://container_video:{os.getenv("VIDEO_PORT")}/generatevip'
 TR_URL = f'http://container_tr:{os.getenv("TR_PORT")}'
-VIP_URL = f'http://container_vip:{os.getenv("VIP_PORT")}'
 
 
 FAVICON_DEFAULT = f'/usr/src/app/video/favicon.ico'
@@ -979,7 +979,7 @@ def vip_generate(input_path,req_vers):
         print(f'[vip_generate] getting status ... ')
         logging.info(f'[vip_generate] getting status ... ')
         
-        response = requests.post(f'{VIP_URL}/generate', json={
+        response = requests.post(f'{VIP_URL}', json={
             "method": "status"
         }, timeout=600)
 
@@ -994,7 +994,7 @@ def vip_generate(input_path,req_vers):
                 print(f'[vip_generate] >> status: "ok" ... starting to generate image .... ')
                 logging.info(f'[vip_generate] >> status: "ok" ... starting to generate image .... ')
       
-                response = requests.post(f'{VIP_URL}/generate', json={
+                response = requests.post(f'{VIP_URL}', json={
                     "method": "go",
                     "req_path": input_path,
                     "image_prompt": input_path,
@@ -1007,7 +1007,7 @@ def vip_generate(input_path,req_vers):
                 res_json = response.json()
                 
                 if res_json["result_status"] == 200:
-                    return f'/usr/src/app/vip/{res_json["result_data"]}',f'/usr/src/app/vip/{res_json["result_data"]}'
+                    return f'/usr/src/app/video/{res_json["result_data"]}',f'/usr/src/app/video/{res_json["result_data"]}'
                 else: 
                     return f'{VIP_DEFAULT}',f'{VIP_DEFAULT}'
             else:

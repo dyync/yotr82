@@ -4,7 +4,9 @@ redis
 huggingface_hub
 psutil
 tqdm
+numpy
 torch
+torchvision
 diffusers
 transformers
 tokenizer
